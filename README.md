@@ -13,18 +13,6 @@ to a Nash equilibrium. This repo implements that algorithm exactly and demonstra
 poker games small enough to solve *without* card abstraction, so you can watch it converge
 to a true equilibrium.
 
-## What maps to what in the paper
-
-| Paper | Code |
-|---|---|
-| Extensive game, info sets (Def. 1, §2.1) | [`cfr_solver/game.py`](cfr_solver/game.py) |
-| Counterfactual regret, Eq. 6 | regret accumulation in [`cfr_solver/cfr.py`](cfr_solver/cfr.py) |
-| Regret matching, Eq. 7 / Eq. 19 | `_Node.current_strategy` |
-| Average strategy, Eq. 4 | `_Node.average_strategy` |
-| Non-sampling CFR (§3, A.5.1) | `sampling="vanilla"` |
-| Chance-sampling "WalkTrees" (§4, A.5.2) | `sampling="chance_sampling"` |
-| Exploitability evaluation (§5) | [`cfr_solver/best_response.py`](cfr_solver/best_response.py) |
-
 ## Games included
 
 - **Kuhn poker** ([`kuhn.py`](cfr_solver/kuhn.py)) — 3-card deck, the canonical CFR test
